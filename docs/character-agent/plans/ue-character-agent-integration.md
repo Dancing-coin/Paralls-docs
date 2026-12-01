@@ -282,12 +282,12 @@
 
 | 顺序 | U2 项 | 现在可交付 | 后续生产依赖 |
 |---|---|---|---|
-| 1 | U2-00 → U2-01 | 锁基线。选隔离测试图、两个 NPC 和一个玩家、首个身体 profile、具备遮挡的路线、至少一项合格动作和两份声音样例。登记 Pawn/Controller、运动/音频入口及资源来源。实现 actor/runtime/Pawn 绑定、spawn/EndPlay、控制代次与接管；自动化覆盖 A 重生后拒绝旧绑定且 B 继续。 | 场景授权、激活和恢复 transport 由 U2-02 联调。 |
-| 2 | U2-04、U2-03 本地部分 | U2-04 从现有 CharacterMovement、BattleRiderCharacter 与既有合格资源做单身体小样，记录装备或绑定移除后能力失效。U2-03 并行完成 Sight 获得、丢失、遮挡前最后位置、复见和相机独立验证，在隔离图补最小听触采样。 | 私有上行消费等待 observer admission。UE 资源资格由线 2 实测。 |
-| 3 | U2-05 单步 → U2-06 最小反应；U2-07 音频夹具 | 用版本化 fixture 验一个单步、真实启动/结束/中断、claims 竞争及缺资源拒绝；单步入口具备后，接碰撞或受击、玩家接管和唯一仲裁。U2-07 同时以两份短音频验空间声源、动作并行、同一 lease 重放、真实停止及迟到音频拒绝。 | 单步在线需 U2-02、可信投影与反馈 ingress。复合执行等单步回执可对账后再接。音频线上需真实 TTS、lease、播放节点授权和接收者 evidence。 |
-| 4 | U2-02 基础与 U2-09 测试准备 | 按已知会话消息写 fixture transport；在隔离图保存固定输入和断连、延迟、乱序脚本。 | U2-02 生产认证、时钟、epoch 与恢复先联通。随后上行 observer、单步投影及回执、复合取消/回退、真实语音，最后跑 U2-09 在线双 NPC。 |
+| 1 | U2-00 最小基线 → U2-01 所需身份绑定 | 只先锁定支撑 Task 6/7 的 Guoshang/UE 基线、隔离图、角色/Pawn/Controller、音频和动作入口，以及有效/过期/错角色/重复的版本化 fixture。实现 actor/runtime/Pawn binding、spawn/EndPlay 和控制代次的最小部分，自动化覆盖旧绑定拒绝。 | 完整 session activation、网络恢复及双角色故障覆盖留待 U2-02。 |
+| 2 | **优先支撑 Task 6：U2-04 → U2-05 单步 → U2-06 必要本地反应和建议入口** | 先做一个身体和至少一项真实合格动作资源，交付能力 projection 的 UE adapter、claims/资源占用、单步启动/完成/中断与本地 receipt。用 fixture 验 schema 映射、重复和陈旧 revision 拒绝；动作启动前读取当下本地资格。接入与该动作冲突的碰撞/受击反应及玩家接管仲裁，证明两者不会双写身体。fixture 同时验证建议的显示、拒绝和接受入口，接受只能调用玩家控制入口，不直接执行建议动作。没有真实资源的动作明确 unavailable。 | 可先完成 UE 本地 source 和 fixture adapter。生产 L3/L4 接纳、suggestion deadline 和原 owner receipt 等待线 1 的可信能力读取、candidate pins、suggestion/feedback admission。在线复合步骤、取消及 fallback 在单步 feedback 可持久对账后再启用。 |
+| 3 | **并行支撑 Task 7：U2-07 speech/audio** | 用两份已登记短音频完成真实 UE AudioComponent/项目音频 owner 播放、空间声源、lease 本地去重、动作并行、停止/中断和阶段回执 adapter。先用 fixture 验序列化和迟到/重复拒绝；确认 speaker、receiver 和播放节点身份。 | 真实 TTS/线上播放等待线 1 冻结生产 speech lease、音频引用、播放 observer 授权及失败映射。逐听者感知还需 observer/percept 接缝，播放回执自身不证明听见。 |
+| 4 | U2-02/03 生产接入 → U2-09 | 在上述 Task 6/7 本地路径可重放后，补齐 session/时钟/恢复、UE observer 上行和角色私有 percept，再把动作、建议及语音整合进双 NPC 固定轨迹。Sight 遮挡/复见和墙后听觉可在本地阶段先准备，线上证据与动作/语音优先级分开登记。 | 等线 1 发布 observer admission、可信能力读取、feedback ingress 和 speech lease 生产接口，再跑在线 E1–E8、E10。 |
 
-首批 Guoshang 证据采用 UE 5.8.4、项目编译、自动化与隔离图 PIE。U2-04 同时维护资源资格清单，含实际资产路径、授权、身体 profile、slot、root motion/marker、接触及中断结果。资源不足时将相应能力记为 unavailable。UE 计划阶段 A 仍按原本 U2-01 至 U2-06 和最小音频范围收口，首批冒烟证据可逐项入账。
+首批 Guoshang 证据采用 UE 5.8.4、项目编译、自动化与隔离图 PIE，Task 6/7 的本地交付优先。U2-04 同时维护资源资格清单，含实际资产路径、授权、身体 profile、slot、root motion/marker、接触及中断结果。资源不足时将相应能力记为 unavailable。fixture adapter 证据只证明映射与本地行为，不标成 production admission 或线上回执通过。UE 计划阶段 A 的完整本地范围仍须按原本 U2-01 至 U2-06 和最小音频范围收口。
 
 ### 线 1 须发布的接口与样例
 
@@ -308,7 +308,7 @@
 
 | 阶段 | 线 2 交付 | 线 1 与联合证据 | 对线 1 阶段出口 |
 |---|---|---|---|
-| UE A，本地与夹具 | U2-00 至 U2-06 本地范围及 U2-07 最小音频。记录 E1–E8 对应的实际本地子用例，标注 production-only 部分。 | 线 1 签收跨引擎 fixtures、后端拒绝与 owner 写入行为。线 2 签收本地编译、自动化、PIE 和资源清单。 | 1a/1b 继续按自身门验收。Task 6/7 可引用本地证据，1c 的 UE 在线门继续开放。 |
+| UE A，Task 6/7 优先本地与夹具 | 先交 U2-00 最小基线、U2-01 身份绑定、U2-04/05/06 的单步动作与仲裁，以及 U2-07 最小音频播放。完成后补足 U2-01 至 U2-06 的阶段 A 本地范围。逐项标出 E4–E8 的本地子用例和 production-only 部分。 | 线 1 签收共享 fixtures、Task 6 candidate/L4/feedback owner 行为及 Task 7 内容/lease/receipt 接缝。线 2 签收 UE 编译、自动化、PIE、资源资格和真实本地播放。 | 直接支撑线 1 Task 6/7 的引擎侧交付。只完成夹具时，Task 6/7 的 production ingress 与跨端门仍开放，1c 不得宣称完整通过。 |
 | UE B，生产双角色 | U2-02/03/05/06/07 生产接线后执行 U2-09，跑 E1–E8、E10。记录错绑、过期、重复、取消、玩家接管、断开和恢复的真实结果。 | 同一个 run/trace 串联现象、observer sample、私有 percept、decision、L3/L4 pins、UE step/占用、local lifecycle、authority receipt、speech lease/实播、逐听者感知。线 2 签运行、资源和录音，线 1 签服务端状态及回执，用同一批事件对账。 | 支撑 Task 6 动作与感知、Task 7 UE 音频，以及 Task 8 UE 运行证据。Task 8 另记录真实 CPU/checkpoint、输入输出分布、模型与环境；引擎结果与后端基线分别报告。完整 1c 还需主计划其余适用门。 |
 | 阶段二 Task 9 → 10 → 11 | Task 9 复用 A/B 样例。Task 10 用 U2-02/05/06/07 实测执行窗口、取消点、播报撤销、在途动作与断线/重连对账。Task 11 用 U2-09 测试图重放固定轨迹。 | Task 9 后端 operation/typed-result 循环可在原阶段入口后独立推进。Task 10 联签执行提交后恢复、无重复发言/动作/领域效果。Task 11 对照旧同步、阶段一并行与阶段二循环的同一固定输入；线 2 提供 UE 时序及资源、线 3 提供 Godot 结果、线 1 提供 CPU/provider 分布及质量和回归证据。 | Task 10 后端恢复先验，UE 在途恢复单列待验。Task 11 总体验收须合并各适用门的真实证据。 |
 | UE C / D | U2-08 的表现子集可提前备样，E9 完整验收保留玩家 ASR/PTT、偏好和真实表现。U2-10/11 分批交 E11/E12，U2-12 按 B4 独立交 E13。 | Task 6/7 玩家切片所需的表现、触觉或建议证据按实际启用范围补齐。容量由 UE 与后端分开测量。Presence 迁移独立签收。 | 首轮 Task 8 双 NPC 证据不依赖完整 C/D 阶段；已启用玩法的适用验收仍需在相应出口交付。 |
