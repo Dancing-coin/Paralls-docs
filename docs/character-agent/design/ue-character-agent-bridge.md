@@ -1,7 +1,7 @@
 # UE 与角色智能体接入合同
 
 - 状态：线 1/线 2 联调设计草案。本文提出的新字段和消息不是现有生产合同。
-- 静态核对基线：2026-11-24 读取 D:/cl-laya HEAD e4faa410。重点核对 backend/app/main.py、backend/app/models/raw_fact.py、backend/app/services/websocket_session_auth_service.py、backend/app/character_agent/models/character_execution.py、models/action_capability.py、execution/l4_adapter.py 和 models/speech_lifecycle.py。
+- 静态核对基线：2026-12-01 只读核对产品仓库 HEAD `b9fc0cdb`。范围包括 `backend/app/main.py`、`backend/app/models/raw_fact.py`、`backend/app/services/websocket_session_auth_service.py`、`backend/app/character_agent/models/character_execution.py`、`models/action_capability.py`、`execution/l4_adapter.py`、`runtime/runtime_loop.py` 和 `models/speech_lifecycle.py`。这是接口代码核查，不代表运行验收。
 - 目标：同一 UE 场景可并行承载多个角色智能体，每条消息能追溯到获准角色、当前身体、有效期及真实执行结果。
 - 边界：UE 负责具身、传感、资源准入、本地仲裁与现场证据。线 1 负责认知、私有 percept admission、L3/L4 与 shared wire。领域 owner 负责游戏事实提交。
 
@@ -35,11 +35,11 @@ UE 场景 registry 维护 actor_ref → runtime_id + Pawn + spawn_generation + b
 |---|---|---|---|
 | UE → Backend session | websocket_session_bind / websocket_session_bound | protocol_version、credential、session_ref、allowed_actor_refs、connection_epoch、lease | 多角色 credential 签发和续期范围由部署 owner 确认 |
 | UE → Backend 观测 | raw_fact_event / RawFactEvent；embodied_spatial_sample | raw fact 有 scene、source/target、时钟、capture/sample refs、effect_kind/TTL。spatial sample 用于既有移动/恢复路由 | RawFactEvent 没有 typed observer actor、sensor channel/result、observation schema version 或显式 event_id。感知设计字段尚未进入生产 admission |
-| UE → Backend 能力 | ActionCapabilityProjection / ActionCapability | actor/runtime、projection revision/expiry、capability status、typed params、targets、claims、realization ref | 数据模型有，未找到生产 projection 发布 route；L3/L4 接收也未接通 |
-| Backend → UE 单项动作 | character_agent_execution / CharacterExecutionContract | 下行 route 有消息；合同包含语义 intent/action、target refs、claims、commitment、revision vectors、idempotency/correlation | 未有明确 capability revision 专用 pin。需和线 1 确定如何指向当前 UE projection |
+| UE → Backend 能力 | ActionCapabilityProjection / ActionCapability | 结构模型有 actor/runtime、projection revision/expiry、capability status、typed params、targets、claims、realization ref；runtime 暴露 capability reader setter | 当前未发现生产宿主注册可信 UE reader 的路径。现有 setter 调用来自测试；能力投影不能据此视为生产候选来源 |
+| Backend → UE 单项动作 | character_agent_execution / CharacterExecutionContract | 下行 route 有消息；合同含语义 intent/action、target refs、claims、commitment、revision vectors、idempotency/correlation；Task 6 已有冻结 L3 candidate digest/revision 与 L4 复核证据 | UE 仍需在入队与启动时核验本地 capability revision、资源、目标和取消代次，并回报真实 consumer lifecycle |
 | Backend → UE 复合动作 | CompositeActionPlan、step/edge、验证器 | 模型在 models/action_capability.py | 模型不等同 production producer、WS route、UE consumer。具体下行 payload 尚待两线冻结 |
 | Backend → UE cancel | commitment window / cancel_generation | 复合模型有 cancel_generation | 未确认统一 cancel route、作用域和回执，需要线 1/2 定合同 |
-| UE → Backend 执行反馈 | CharacterExecutionFeedback；l4_adapter.accept_execution_feedback | 模型和 Python admission method 已存在 | 已查 WS handler 未发现 feedback message ingress，production route/idempotency 未接 |
+| UE → Backend 执行反馈 | CharacterExecutionFeedback；l4_adapter.accept_execution_feedback | 模型和原 L4 adapter admission method 存在 | 当前未发现通用 execution feedback WebSocket ingress。feedback identity、plan/step 关联、幂等、过期/取消 admission 与持久回执仍须线 1 接通 |
 | UE → domain owner | raw fact / embodied lifecycle/outcome | 领域事实及局部交互模型存在 | 各领域 commit 由原 owner 承认。动画 completed 不等于 gameplay committed |
 | UE → Backend 播放回执 | character_agent_speech_playback_receipt / SpeechPlaybackReceipt | 当前入口字段是 speech_ref、speaker、receiver、stage、receipt_id、producer_ts；双方都须在 session scope | 分布式场景的唯一播放观测节点未定。设备/解码失败没有上述 stage |
 | UE → Backend 玩家决议 | character_agent_suggestion_decision | 已有接受/拒绝入口 | 接受后须以 player 命令源重新 admission，不能伪报 agent 执行 |
@@ -142,12 +142,12 @@ speech lease 确认 speaker/request/audience 和后端时效。真实播放才�
 
 ### 先闭合 production admission，再让新 projection 控制认知
 
-Task 6 的能力模型和 validator 是结构合同，计划明确写着尚未接入 production candidate builder/L3/L4。当前单动作 production admission 仍由宿主 target_catalog/DecisionContext 提供。合作需先选定清晰的迁移边界：
+Task 6 已沿原 candidate/L4 owner 验证冻结候选及 digest/revision 复核。当前缺口集中在可信宿主 capability reader 的生产注册、逐步 UE execution feedback ingress 与真实引擎 consumer。生产单动作 candidate 仍由既有宿主目录/DecisionContext 提供，runtime reader setter 尚无生产来源。合作应保持单一准入 owner：
 
-1. 线 1 公开当前生产候选从哪组宿主目录和 revision 取可用动作。该目录是本阶段唯一 production admission source。
-2. 线 2 可先用固定 fixture 驱动 UE adapter，验证 semantic_action_id 到本地 realization、claims、执行 lifecycle 和真实资源。
-3. 线 1 完成 UE capability projection 到 production candidate/L3/L4 的消费后，才把 UE projection 标为智能体真实可用动作的输入。L4 同时 pin projection revision 和 expiry。
-4. 过渡期如果两套目录并存，必须明确只读影子对比还是哪一套有准入权。不得把两套数据取并集后让 Laya 执行未同时被 UE 实现的动作。
+1. 线 1 维护现有冻结 candidate 与 L4 admission owner，并发布 reader 注册、快照字段、revision/expiry/cancel pins 和拒绝结果。
+2. 线 2 可立即用固定 fixture 驱动 UE adapter，验证语义 action 到本地 realization、claims、真实资源、启动复核和本地 lifecycle。fixture 通过仅是 UE adapter 证据。
+3. 线 1 接通生产可信 capability source 后，联合验证投影确实约束现有 candidate/L3/L4 admission。不得另建可绕过原 owner 的候选 writer，也不得把模型字段存在视为生产接线。
+4. 线 1 发布 feedback ingress 与 step identity 后，线 2 才接入线上逐步回执、复合动作取消/fallback 和持久对账。
 
 ### 按接口一起交付
 
@@ -159,13 +159,13 @@ Task 6 的能力模型和 validator 是结构合同，计划明确写着尚未�
 
 ### 推荐联调顺序
 
-1. actor/runtime/Pawn binding 与 control generation。
-2. 一个 semantic action 和一份真实 UE realization 的单步闭环。
-3. UE capability projection 的 revision pin 与 production L3/L4 admission。
-4. observer schema/private percept，先遮挡墙和错角色负测。
-5. execution feedback ingress、取消与 domain receipt 关联。
-6. 第二个 UE 角色、parallel/claims，以及同场语音与各接收者感知。
-7. 重连、旧 epoch、目标规模和打包验收。
+1. 最小 actor/runtime/Pawn identity fixture 与 control generation。
+2. Task 6 优先交付一个合格资源、一个 semantic action、UE capability adapter、本地仲裁与 lifecycle 证据。
+3. Task 7 并行交付两份登记音频、真实本地播放 owner、lease fixture 和播放阶段记录。
+4. 线 1 注册可信 capability reader 与 feedback ingress 后，联调 Task 6 的 candidate/L4 pins、authority receipt，再开放复合动作、取消和 fallback。
+5. Observer schema/private percept 与 Task 7 接收者可达性，先做遮挡、错角色、墙后及过期负测。
+6. 扩展到第二个 UE 角色、parallel claims、玩家接管、断连与恢复，完成 U2-09。
+7. 扩展动作/表现、容量、打包与 Presence 按 U2-10–U2-12 分别验收。
 
 感知本地墙测可并行开发，但“UE 采样成功”和“角色智能体获得私有 percept”是不同门。复合计划在单步 feedback、step identity 和 production L4 consumer 接通后再开放，以免计划状态无法逐步对账。
 

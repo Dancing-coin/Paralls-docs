@@ -1,6 +1,6 @@
 # 线 2 · UE 角色智能体接入实施计划
 
-状态为待实施。本文负责 UE 端交付顺序、跨线依赖和验收。感知、动作底座、语音及世界事实的语义分别沿用现行规格。正式交付工程为 Guoshang，目标引擎版本为 UE 5.8.4。
+状态为实施计划，UE adapter、资源接线与运行验收仍待实施。本文负责 UE 端任务顺序、跨线依赖和验收。共享角色语义、感知、动作底座、表达及世界事实的权威定义由所链接的设计规格负责。正式交付工程为 Guoshang，目标引擎版本为 UE 5.8.4。
 
 ## 1. 产品目标与交付范围
 
@@ -15,7 +15,7 @@
 | C · 完整能力与产品化 | 县城角色能感知军情、传令、操作场景和参与攻防。按角色配备扩展移动、语音输入、表情及玩家感官反馈 | Guoshang 正式代表场景、产品目标平台、并发与恢复实测。每项能力有登记、绑定与运行证据 |
 | D · Presence 权威迁移 | 合格的近场位置承认可在 UE 宿主提交，并能与远场或后端交接 | B4 前置与恢复条件通过，位置流完成等价性、单 writer、断线和交接验收 |
 
-阶段 A 可用固定输入或夹具跑通真实 UE 身体和资源。阶段 B 使用真实线 1 会话及决策接缝。阶段 C 由 U2-08、U2-10、U2-11 交付，可按动作族逐批接入。阶段 D 独立执行。县城切片的玩法范围使用现行 PRD。Boss 是可独立测试的角色行为模板，测试图可复用同一套感知和执行接缝。 [县城守城 PRD](../../PRD/玩法系统/05-第一阶段县城守城Demo设计与执行路线.md) · [角色智能体总体路线](../roadmap/completion.md)
+阶段 A 包含 U2-01 至 U2-06 的 Guoshang 本地范围和 U2-07 的最小音频样例，可使用固定输入或夹具跑通真实 UE 身体、动作资源和播放。阶段 B 使用真实线 1 会话及决策接缝。阶段 C 由 U2-08、U2-10、U2-11 交付，可按动作族逐批接入。阶段 D 独立执行。县城切片的玩法范围使用现行 PRD。Boss 是可独立测试的角色行为模板，测试图可复用同一套感知和执行接缝。 [县城守城 PRD](../../PRD/玩法系统/05-第一阶段县城守城Demo设计与执行路线.md) · [角色智能体总体路线](../roadmap/completion.md)
 
 ## 2. 当前基线
 
@@ -23,10 +23,10 @@
 |---|---|---|
 | Guoshang 5.8.4，静态核查提交 4cdb3a4 | Source/mcp/Variant_Strategy/ 中 BattlePlayerController.cpp 直接发移动和冲锋，BattleRiderCharacter.cpp 持有冲锋，BattleUnit.cpp 引用现有 AnimBP | 接入通用角色绑定、单一动作入口、感知采样、能力投影、资源绑定和回执。迁入口时保留现有玩家移动与冲锋体验 |
 | 当前连接的 projecttestmeta 5.9 | PIE 模板中有玩家与敌人 Pawn、StateTree、寻路、战斗 AnimBP 和 Montage。观察到敌人可通过玩家 Pawn 选目标，现有 Montage 回调合并中断与正常结束。样本敌人无 AIPerceptionComponent | 可验证工具与模板路径。Guoshang 的 C++、动画、物理步长和能力接入需独立运行 |
-| D:/cl-laya 接口静态核对基线 e4faa410（2026-11-24） | 已有 session bind、controller bind、spatial sample/resume、raw fact、L4 执行消息、suggestion decision 和 speech playback receipt。通用动作反馈模型及 adapter 准入已定义。能力投影和复合计划模型在 models/action_capability.py | 须逐项确认可用的生产收发路由与会话范围。通用执行反馈入站、动态能力投影、角色私有感知生产契约和生产复合计划消费均列为联调依赖 |
+| 线 1 产品仓库 HEAD `b9fc0cdb`（2026-12-01 只读复核） | 已有 session/controller bind、spatial sample/resume、raw fact、L4 execution、suggestion decision、speech playback receipt。Task 6 已绑定冻结 L3 candidate digest/revision 并由原 L4 路径复核；`ActionCapabilityProjection`、`CompositeActionPlan`、`CharacterExecutionFeedback` 结构与部分 owner admission 已存在 | runtime capability reader 只有 setter 与测试注入，尚无生产注册的可信 UE 能力源。observer schema 尚未进入 `RawFactEvent` 正式 admission。通用 execution feedback WebSocket ingress 尚缺。复合合同的 UE consumer、逐步领域回执、真实 TTS/UE 播放及听者感知待跨线实施与运行验收 |
 | Godot 线 3 | 有 actor、adapter、仲裁、表现等垂直切片及事实上抛实践 | 复用共享语义和经确认的合成测试向量。UE 使用自身传感、移动、动画和音频实现，各引擎独立记录验收 |
 
-线 1 更新以总计划最新记录及其指定产品分支为准，联调时将实际提交写入证据。后端聚焦测试属于合同证据。Task 6 仍有生产接入与时效策略待闭合，Task 7 仍有实际 TTS、播放及接收者感知等接缝待验收。 [总实施计划 Task 6](fast-thinking-chain-implementation.md#task-6实际动作能力动态组合与本地执行边界线-1-后端合同) · [Task 7](fast-thinking-chain-implementation.md#task-7台词tts-与动作并行的接缝线-1-服务端范围) · [UE 动作与感知先行记录](../../superpowers/plans/2026-11-12-ue-action-foundation-and-perception-uplink-plan.md)
+线 1 的语义与阶段状态以总计划最新记录及其指定产品分支为准，联调时将实际提交写入证据。后端聚焦测试属于合同证据。Task 6 的 L3 candidate/L4 线 1 owner 路径已有验证，生产 UE capability source、feedback ingress 和引擎执行仍待接线。Task 7 的线 1 内容/lease/TTS 接缝有 focused 证据，实际 provider 内容质量、UE 播放及接收者感知仍待验证。 [总实施计划 Task 6](fast-thinking-chain-implementation.md#task-6实际动作能力动态组合与本地执行边界线-1-后端合同) · [Task 7](fast-thinking-chain-implementation.md#task-7台词tts-与动作并行的接缝线-1-服务端范围) · [UE 动作与感知先行记录](../../superpowers/plans/2026-11-12-ue-action-foundation-and-perception-uplink-plan.md)
 
 ## 3. 系统职责与两条闭环
 

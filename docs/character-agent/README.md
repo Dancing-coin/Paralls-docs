@@ -22,7 +22,7 @@
 | Work | Entry | Status |
 |---|---|---|
 | 两阶段快慢思考迁移 | [Fast Thinking Chain Implementation](plans/fast-thinking-chain-implementation.md) | 2026-11-30 产品 HEAD `b9fc0cdb`：Task 1–8 均有线 1 后端实现或合同证据；Task 5、8 整体未验收，Task 6/7 引擎接线交线 2/3 |
-| 线 2 · UE 角色智能体接入 | [UE Character Agent Integration](plans/ue-character-agent-integration.md) | 计划已拟定，Guoshang 接入与运行验收待实施 |
+| 线 2 · UE 角色智能体接入 | [线 2 文档入口](lines/line-2-ue/README.md) · [UE Character Agent Integration](plans/ue-character-agent-integration.md) | 设计与计划已编写；Task 6/7 的 UE 本地 adapter、资源接线和 Guoshang 运行验收待实施 |
 | Typed cognition 子任务 | [Typed Cognition Implementation](plans/typed-cognition-implementation.md) | 部分合同、原 owner 收据与 S4 写回已实现；自动调度、正式校准/资源门槛及具名消费者验收仍开放 |
 | 表达闭环历史执行计划 | [Expression Loop Implementation](plans/expression-loop-implementation.md) | P1–P3 have code/offline evidence; full product acceptance remains open |
 | 角色智能体总体路线 | [Completion Roadmap](roadmap/completion.md) | Cross-cutting roadmap; each item retains its own evidence/status |
