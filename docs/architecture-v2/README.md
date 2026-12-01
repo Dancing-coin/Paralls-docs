@@ -164,6 +164,10 @@ v1 文档声称有、真实代码中缺失的三项。它们全部是 v2 的内�
 | Agent 接入规格 | [05-运行时接入/02-Agent接入规格](05-运行时接入/02-Agent接入规格.md) |
 | 待决清单 | [10-待决/01-待决清单](10-待决/01-待决清单.md) |
 
+## 执行转化文档
+
+本目录描述架构设计；执行范围和放行条件见[Architecture v2 执行 Spec](../superpowers/specs/2026-11-09-architecture-v2-execution-spec.md)，阶段任务见[Architecture v2 执行 Plan](../superpowers/plans/2026-11-09-architecture-v2-execution.md)。这两份文档不表示代码实施已获阶段放行，也不替代县城 Demo 的[基础设施与 Owner 建设总计划](../production/基础设施与Owner建设总计划.md)或[县城守城 Demo 执行计划](../production/县城守城Demo执行计划.md)。
+
 <a id="status"></a>
 
 ## 8. 状态约定
