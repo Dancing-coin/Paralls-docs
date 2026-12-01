@@ -1,0 +1,65 @@
+schema_version: "1.0"
+asset:
+  asset_id: "candidate-smart-locomotion"
+  version: "v0"
+  asset_type: "logic"
+  tier: "other"
+  batch: null
+  zone_id: null
+  building_id: null
+  character_identity_id: null
+  description: "Smart Locomotion 角色移动系统候选，主版本为 5.2–5.5 包（【5.2-5.5】SmartLocomotion.7z），另有 5.0–5.1 包（【5.0-5.1】SmartLocomotion.7z）登记于 inventory。内容未核实：本机无 7z 工具，无法列出包内结构、功能、骨架与依赖。"
+source:
+  source_kind: "external"
+  source_url: ""
+  local_source_path: 'F:\download\Smart Locomotion\【5.2-5.5】SmartLocomotion.7z'
+  license: "未核实"
+  authorization_status: "unknown"
+  download_date: "2026-11-10"
+  files:
+    - path: "F:/download/Smart Locomotion/【5.2-5.5】SmartLocomotion.7z（未复制到 source/，见 validation_notes）"
+      size_bytes: 337308857
+      sha256: "pending(体量大,未计算)"
+    - path: "F:/download/Smart Locomotion/【5.0-5.1】SmartLocomotion.7z（未复制到 source/，见 validation_notes；列于 inventory）"
+      size_bytes: 337315971
+      sha256: "pending(体量大,未计算)"
+exports:
+  files: []
+  ue_paths: []
+dependencies:
+  items: []
+  graph_status: "incomplete"
+technical: {}
+status:
+  lifecycle: "候选"
+  owner: ""
+  approver: ""
+  updated_at: "2026-11-10"
+  reason: "外部候选系统，仅完成压缩包登记；本机无 7z 工具，内容清单无法生成，未解压、未导入。"
+verification:
+  historical:
+    status: "not_checked"
+    date: null
+    evidence: null
+  governance:
+    status: "pending"
+    date: null
+    evidence: null
+evidence:
+  ue_import_log: null
+  editor_screenshot: null
+  pie_screenshot_or_video: null
+  performance_report: ""
+  validation_notes: "清单见 evidence/candidate-smart-locomotion/v0/inventory.md。(1) 工具：系统无 7z/7za（PATH 与 C:/Program Files/7-Zip 均不存在）；WinRAR 的 UnRAR/Rar 不支持 .7z；按规则未安装 py7zr。因此包内结构、.uplugin、Source/、SK_/ABP_/AM_/IK_/CR_/PSD_ 等统计全部未核实。仅确认两个文件头为合法 7z 签名（版本 0.4）。(2) 授权：目录中无任何说明或许可文件，authorization_status 为 unknown，license 未核实；不能据文件名推定授权。(3) 版本：文件名仅标注 UE 5.0–5.1 与 5.2–5.5，与 UE 5.8.4 的兼容性未核实。(4) Mannequin 骨架、Motion Matching、C++ 源码、依赖插件均未核实，dependencies.items 留空、graph_status=incomplete。(5) sha256 为 pending，需 7z 工具就绪后补充或确认。(6) 未做 UE 导入、Editor、PIE 验证。(7) 按 README 规则版本目录名与 manifest version 一致，证据目录用 v0。 【主会话核验 2026-11-10】清点补充：tar.exe（bsdtar/libarchive）可读 .7z，两个包各列出 437 条，结构相同：UE 项目（SmartLocomotion.uproject / SmartLocomotion_5_0.uproject），.uasset 356、.umap 1、.ini 4，无 Source/（无 C++ 源码），无 .uplugin。按文件名前缀：BP_ 12、ABP_ 2、BS_ 6、SK_ 4、IK_ 2、CR_ 3；PSD_/PSS_ 文件名为 0，故 Motion Matching 资源未在文件名中出现（说明书称含 Motion Matching，二者不一致，未核实）。上一条 validation_notes 中\"无 7z 工具、结构未核实\"已被本次清点取代。仍未核实：骨架类型（是否 Mannequin）、对 UE5.8.4 的兼容性（包只标到 5.5）。 【2026-11-10 结构评估】已解压到 D:/Temp/ue-inventory/smart/（约 437MB，可丢弃暂存；原包在 F 盘）。详见 evidence/candidate-smart-locomotion/v0/structure-review.md。核对结论：移动用 UE 自带 CharacterMovementComponent（无 Mover）；动画为 BlendSpace（BS_Stand/Crouch/Swimming，参数 Speed+Direction）加 AimOffset；无 PoseSearch 数据库、无 MotionMatching 字样（两个动画蓝图里的 PoseSearch 只是引擎节点的提示文字），与说明书所称含 Motion Matching 不一致，以包内实证为准；输入为旧版 Action/Axis Mapping，非 Enhanced Input；骨架有 UE5 Manny、Quinn、UE4 Mannequin，含两个方向的 UE4/UE5 重定向器与脚部 IK Control Rig；工程文件 uproject 标 5.2 而包名标 5.2-5.5，兼容性未核实。蓝图图表逻辑不可读，外部能否直接给 Speed/Direction 赋值未核实。"
+lineage:
+  parent_version: null
+  replacement_for: null
+  rollback_target: null
+  supersedes: []
+storage:
+  source_path: "source/candidate-smart-locomotion/v0/"
+  staging_path: null
+  approved_path: null
+  deprecated_path: null
+  evidence_path: "evidence/candidate-smart-locomotion/v0/"
+  manifest_path: "manifests/candidate-smart-locomotion/v0.yaml"

@@ -1,0 +1,100 @@
+schema_version: "1.0"
+asset:
+  asset_id: "candidate-forest-environment-set"
+  version: "v0"
+  asset_type: "terrain"
+  tier: "other"
+  batch: ""
+  zone_id: ""
+  building_id: null
+  character_identity_id: null
+  description: "森林环境套件（文件名 Forest - Environment Set），UE Content 形态，含 Environment 下植被、树干、岩石、地形图层、道路、水体、小型建筑及四张地图。仅登记，未导入、未验证。"
+
+source:
+  source_kind: "external"
+  source_url: ""
+  local_source_path: "F:\\download\\Forest - Environment Set.zip"
+  license: "未核实"
+  authorization_status: "unknown"
+  download_date: "2026-11-10"
+  files:
+    - path: "F:\\download\\Forest - Environment Set.zip"
+      size_bytes: 2983557340
+      sha256: "daca05f21952e07505689953fc374b566bf5e9dca701bbc290d3cdacd7709b1f"
+
+exports:
+  files: []
+  ue_paths: []
+
+dependencies:
+  items: []
+  graph_status: "incomplete"
+
+technical:
+  geometry:
+    triangles: 0
+    vertices: 0
+    nanite: false
+  materials:
+    material_slots: 0
+    master_material: ""
+  textures:
+    resolutions: []
+    texel_density: ""
+  lod:
+    levels: 0
+    screen_size_notes: ""
+  collision:
+    mode: ""
+    verified: false
+  sockets: []
+  physics_asset: ""
+  building_mapping:
+    visual_asset_ref: ""
+    logic_volume_ref: ""
+    level_instance_ref: ""
+    packed_level_actor_ref: ""
+    hlod_proxy_ref: ""
+  character_mapping:
+    skeleton_ref: ""
+    gameplay_components: []
+    animation_set_ref: ""
+    equipment_socket_refs: []
+
+status:
+  lifecycle: "候选"
+  owner: ""
+  approver: ""
+  updated_at: "2026-11-10"
+  reason: "仅完成 zip 中央目录清单与 SHA-256 登记；UE 版本、纹理分辨率、Nanite、授权条款均未核实；未导入、未验证"
+
+verification:
+  historical:
+    status: "not_checked"
+    date: null
+    evidence: null
+  governance:
+    status: "pending"
+    date: null
+    evidence: null
+
+evidence:
+  ue_import_log: ""
+  editor_screenshot: ""
+  pie_screenshot_or_video: ""
+  performance_report: ""
+  validation_notes: "清单证据：evidence/candidate-forest-environment-set/v0/inventory.md。压缩包未解压，源文件未复制到 source/。669 个文件中 .uasset 664、.umap 4、.tga 1；约 3.19GB 压缩前体量。地图以 Forest_Environment_Set_Map.umap（约 16MB）为主，Environment_Set_Map.umap 仅 740 字节，用途未核实。包内含 BuiltData/sharedassets 构建产物，迁移安全性未核实。与召陵县汉末写实风格的契合度：未评估（现代室内/森林风格需人工判断）。"
+
+lineage:
+  parent_version: null
+  replacement_for: null
+  rollback_target: null
+  supersedes: []
+
+storage:
+  source_path: "F:\\download\\Forest - Environment Set.zip（只读，未复制）"
+  staging_path: ""
+  approved_path: null
+  deprecated_path: null
+  evidence_path: "evidence/candidate-forest-environment-set/v0/"
+  manifest_path: "manifests/candidate-forest-environment-set/v0.yaml"

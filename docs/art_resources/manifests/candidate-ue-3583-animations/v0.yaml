@@ -1,0 +1,73 @@
+schema_version: "1.0"
+asset:
+  asset_id: "candidate-ue-3583-animations"
+  version: "v0"
+  asset_type: "animation"
+  tier: "other"
+  batch: "unknown"
+  zone_id: null
+  building_id: null
+  character_identity_id: null
+  description: "UE 动画项目包 UE4_3583Animations Pack（RAR，内含 UE4_3583.uproject 与 3601 个 .uasset；第三方整理站来源，授权未核实；仅列表，未解压）"
+
+source:
+  source_kind: "external"
+  source_url: "unknown"
+  local_source_path: 'F:\download\UE4UE5 3583个人物常用动画动作动捕角色素材集合\UE4_3583Animations Pack.rar'
+  license: "未核实"
+  authorization_status: "unknown"
+  download_date: "2026-11-10"
+  files:
+    - path: 'F:\download\UE4UE5 3583个人物常用动画动作动捕角色素材集合\UE4_3583Animations Pack.rar'
+      size_bytes: 1226223637
+      sha256: "ded062999ef081c24903254b7b65e2086b50157a543839a39919bd7447bc182a"
+    - path: 'F:\download\UE4UE5 3583个人物常用动画动作动捕角色素材集合\中文目录表.xls'
+      size_bytes: 245760
+      sha256: "39a5077443a723583e09d441f2c68b2baaa2c4f924429c09e759a4e7c538978c"
+
+exports:
+  files: []
+  ue_paths: []
+
+dependencies:
+  items: []
+  graph_status: "incomplete"
+
+technical: {}
+
+status:
+  lifecycle: "候选"
+  owner: ""
+  approver: ""
+  updated_at: "2026-11-10"
+  reason: "资源登记：压缩包列表已核实（3601 个 .uasset，含 SK_Mannequin 等骨架/网格文件名）；未解压，动画与骨架绑定、根运动、引擎版本、中文目录表内容均未核实；来源为第三方整理站，授权未核实，不得作为已授权资源使用"
+
+verification:
+  historical:
+    status: "not_checked"
+    date: null
+    evidence: null
+  governance:
+    status: "pending"
+    date: null
+    evidence: null
+
+evidence:
+  ue_import_log: null
+  editor_screenshot: null
+  pie_screenshot_or_video: null
+  performance_report: ""
+  validation_notes: "已核实：RAR 字节数与 SHA-256（两个文件，见 source.files）；RAR 内 .uasset 3601 个、.umap 1、.uproject 1、.ini 5，无 .txt/.md/.pdf；无 BP_/ABP_/AM_ 文件名；有 SK_Mannequin、SK_Mannequin_PhysicsAsset、UE4_Mannequin_Skeleton 文件名（内容未核实）。未核实：骨架绑定、根运动（MocapCMU-InPlace 目录名含 InPlace 仅为名称线索）、引擎版本、中文目录表.xls 内容（无 xlrd/openpyxl，无工具读取）、许可证与来源URL。未解压，source/ 与 staging/ 未写入。证据见 evidence/candidate-ue-3583-animations/v0/inventory.md 与 uasset_list.txt。 【主会话核验 2026-11-10】骨架：抽查 ExtremeLocomotion/Anim_Dash_Run、Anim_Idle1、MocapCMU-InPlace/001_01，均引用包内 /Game/3583AnimationsPack/Character/Mesh/UE4_Mannequin_Skeleton（UE4 Mannequin 骨架，在本包内）。文件头 LegacyFileVersion=-7、FileVersionUE4=516、无 UE5 版本字段，为 UE4 时代保存；对 UE5.8.4 的兼容性未核实。部分动画的源 FBX 路径指向 NinjaCombatAnimset/Locomotion，说明包内混有其他动画包的重导出，来源与授权需另查。根运动仍未核实（仅 MocapCMU-InPlace 目录名线索）。已解出 4 个代表文件到 D:/Temp/ue-inventory/anim3583/（约 452KB），未解压整包。 【2026-11-10 用户决定】D:/Temp/ue-inventory/ 下的解压内容是可丢弃的暂存，不入文档仓库；原始压缩包仍在 F 盘，其 SHA-256 已记入 source.files，可随时重建。保留到 UE 验证完成后再清理；UE 验证所需资源应放入 UE 项目暂存目录，不放文档仓库。 【2026-11-12 用户决定】不处理：用户之后自行整理，本线不纳入方案。"
+lineage:
+  parent_version: null
+  replacement_for: null
+  rollback_target: null
+  supersedes: []
+
+storage:
+  source_path: "source/candidate-ue-3583-animations/v0/"
+  staging_path: "staging/candidate-ue-3583-animations/v0/"
+  approved_path: null
+  deprecated_path: null
+  evidence_path: "evidence/candidate-ue-3583-animations/v0/"
+  manifest_path: "manifests/candidate-ue-3583-animations/v0.yaml"

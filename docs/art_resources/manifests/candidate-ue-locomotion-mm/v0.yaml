@@ -1,0 +1,139 @@
+schema_version: "1.0"
+asset:
+  asset_id: "candidate-ue-locomotion-mm"
+  version: "v0"
+  asset_type: "animation"
+  tier: "other"
+  batch: "未核实"
+  zone_id: "未核实"
+  building_id: null
+  character_identity_id: null
+  description: "UE 移动动画候选批次（8 个 .uasset：MM_Idle、MM_Walk_Fwd、MM_Run_Fwd、MM_Jump、MM_Land、MM_Fall_Loop、MM_Walk_InPlace、BS_MM_WalkRun）。字符串显示引用 MetaHuman 女性骨架 metahuman_base_skel，该骨架不在本批内。"
+
+source:
+  source_kind: "external"
+  source_url: ""
+  local_source_path: 'F:\download\Locomotion'
+  license: "未核实"
+  authorization_status: "unknown"
+  download_date: "2026-11-10"
+  files:
+    - path: "source/candidate-ue-locomotion-mm/v0/BS_MM_WalkRun.uasset"
+      size_bytes: 8294
+      sha256: "61da1bba896a2536e14b9337be56b7f99755148bb6740bc950c67b50211442b8"
+    - path: "source/candidate-ue-locomotion-mm/v0/MM_Fall_Loop.uasset"
+      size_bytes: 1480558
+      sha256: "a6f72fbadd4669a218501347a3bc2fc0472707078046841bbffc534e75802c5b"
+    - path: "source/candidate-ue-locomotion-mm/v0/MM_Idle.uasset"
+      size_bytes: 3354676
+      sha256: "0865cf88553ad3ec5c8859154d15774fb471d835022373363db2ec74b5c3a1b4"
+    - path: "source/candidate-ue-locomotion-mm/v0/MM_Jump.uasset"
+      size_bytes: 604820
+      sha256: "c287c64893cfcf8157699ba115cf05ef08d59fc78f650184574602d79359115d"
+    - path: "source/candidate-ue-locomotion-mm/v0/MM_Land.uasset"
+      size_bytes: 605591
+      sha256: "7a9735006b118ad93ead9eabb7f43704a71e7d59760eb6c95e75753cd7635ce4"
+    - path: "source/candidate-ue-locomotion-mm/v0/MM_Run_Fwd.uasset"
+      size_bytes: 1062787
+      sha256: "c6dd077089acdcb459078955f4b3450d1ac93dee0f38e3d53f484076c2d69764"
+    - path: "source/candidate-ue-locomotion-mm/v0/MM_Walk_Fwd.uasset"
+      size_bytes: 1372493
+      sha256: "d0110c6982279e14bd1506d42d3fb3469be2bb011f08b96fb48d8c08e8a8444a"
+    - path: "source/candidate-ue-locomotion-mm/v0/MM_Walk_InPlace.uasset"
+      size_bytes: 1370782
+      sha256: "d053909c65ba27ab83f911f26e42d1a40f1daf4ff9b73677d4074a349bed1930"
+
+exports:
+  files: []
+  ue_paths: []
+
+dependencies:
+  items:
+    - asset_id: "未核实"
+      version: "未核实"
+      relation: "skeleton"
+      required: true
+    - asset_id: "未核实"
+      version: "未核实"
+      relation: "other"
+      required: false
+  graph_status: "incomplete"
+
+technical:
+  geometry:
+    triangles: 0
+    vertices: 0
+    nanite: false
+  materials:
+    material_slots: 0
+    master_material: ""
+  textures:
+    resolutions: []
+    texel_density: ""
+  lod:
+    levels: 0
+    screen_size_notes: ""
+  collision:
+    mode: "none"
+    verified: false
+  sockets: []
+  physics_asset: ""
+  building_mapping:
+    visual_asset_ref: ""
+    logic_volume_ref: ""
+    level_instance_ref: ""
+    packed_level_actor_ref: ""
+    hlod_proxy_ref: ""
+  character_mapping:
+    skeleton_ref: "/Game/MetaHumans/Common/Female/Medium/NormalWeight/Body/metahuman_base_skel"
+    gameplay_components: []
+    animation_set_ref: ""
+    equipment_socket_refs: []
+
+status:
+  lifecycle: "候选"
+  owner: ""
+  approver: ""
+  updated_at: "2026-11-10"
+  reason: "资源登记：从 F:\\download\\Locomotion 复制 8 个 .uasset 到 source 目录并完成 SHA-256 校验；依赖骨架不在本批内，许可与授权未核实，未导入 UE。"
+
+verification:
+  historical:
+    status: "not_checked"
+    date: null
+    evidence: null
+  governance:
+    status: "pending"
+    date: null
+    evidence: null
+
+evidence:
+  ue_import_log: null
+  editor_screenshot: null
+  pie_screenshot_or_video: null
+  performance_report: ""
+  validation_notes: |
+    1. 文件头：8 个文件 Tag 均为 0x9E2A83C1，LegacyFileVersion -8，LegacyUE3Version 864，FileVersionUE4 522，FileVersionUE5 1004（UE5 系列；小版本未核实）。
+    2. 依赖的骨架资源：字符串显示所有文件引用 /Game/MetaHumans/Common/Female/Medium/NormalWeight/Body/metahuman_base_skel。该骨架资源不在这 8 个文件内，因此“依赖的骨架资源是否在这 8 个文件里”：否（已从字符串判断）。未出现 SK_ 前缀或 SK_Mannequin 字样。
+    3. 预览网格：所有动画文件引用 /Game/MetaHumans/Common/Common/m_med_nrw_body_preview，不在本批内，关系未核实。
+    4. 批内引用：BS_MM_WalkRun 引用 MM_Run_Fwd、MM_Walk_Fwd、MM_Walk_InPlace，均在本批内。MM_Land 含裸名 MM_Unarmed_Jump_RecoveryAdditive，是否为资源引用未核实。
+    5. RootMotion：动画文件含 bEnableRootMotion 属性名，属性值未核实。
+    6. FBX 源路径字符串（MM_Walk_Fwd、MM_Run_Fwd、MM_Walk_InPlace）指向 ArtSource/UE5/Characters/Mannequin/Manny，本地不存在，未核实。
+    7. 许可证与授权：未核实。
+    8. 未生成 UE 导入日志、编辑器/PIE 截图、性能报告。
+    详细字符串与结论见 evidence/candidate-ue-locomotion-mm/v0/inventory.md。
+    【2026-11-12 用户决定】不使用：身体骨架定为 UE5 Manny，MetaHuman 仅作外观并运行时重定向自 Manny，不再需要 MetaHuman 原生动画库。保留记录，不进动作库。
+
+lineage:
+  parent_version: null
+  replacement_for: null
+  rollback_target: null
+  supersedes: []
+
+storage:
+  source_path: "source/candidate-ue-locomotion-mm/v0/"
+  staging_path: "staging/candidate-ue-locomotion-mm/v0/"
+  approved_path: null
+  deprecated_path: null
+  evidence_path: "evidence/candidate-ue-locomotion-mm/v0/"
+  manifest_path: "manifests/candidate-ue-locomotion-mm/v0.yaml"

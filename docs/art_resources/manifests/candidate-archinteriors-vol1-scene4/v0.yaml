@@ -1,0 +1,100 @@
+schema_version: "1.0"
+asset:
+  asset_id: "candidate-archinteriors-vol1-scene4"
+  version: "v0"
+  asset_type: "building"
+  tier: "other"
+  batch: ""
+  zone_id: ""
+  building_id: null
+  character_identity_id: null
+  description: "Evermotion 风格室内建筑可视化场景包（文件名 Archinteriors Vol 1 Scene 4），UE Content 形态，内含 AIUE_V01_004 室内场景、两张地图及第一人称模板残留内容。仅登记，未导入、未验证。"
+
+source:
+  source_kind: "external"
+  source_url: ""
+  local_source_path: "F:\\download\\Archinteriors Vol 1 Scene 4.zip"
+  license: "未核实"
+  authorization_status: "unknown"
+  download_date: "2026-11-10"
+  files:
+    - path: "F:\\download\\Archinteriors Vol 1 Scene 4.zip"
+      size_bytes: 875649871
+      sha256: "366043c367895c062bbe22043e4970c350108fe3ee2582e0d064aecbb97280b8"
+
+exports:
+  files: []
+  ue_paths: []
+
+dependencies:
+  items: []
+  graph_status: "incomplete"
+
+technical:
+  geometry:
+    triangles: 0
+    vertices: 0
+    nanite: false
+  materials:
+    material_slots: 0
+    master_material: ""
+  textures:
+    resolutions: []
+    texel_density: ""
+  lod:
+    levels: 0
+    screen_size_notes: ""
+  collision:
+    mode: ""
+    verified: false
+  sockets: []
+  physics_asset: ""
+  building_mapping:
+    visual_asset_ref: ""
+    logic_volume_ref: ""
+    level_instance_ref: ""
+    packed_level_actor_ref: ""
+    hlod_proxy_ref: ""
+  character_mapping:
+    skeleton_ref: ""
+    gameplay_components: []
+    animation_set_ref: ""
+    equipment_socket_refs: []
+
+status:
+  lifecycle: "候选"
+  owner: ""
+  approver: ""
+  updated_at: "2026-11-10"
+  reason: "仅完成 zip 中央目录清单与 SHA-256 登记；UE 版本、纹理分辨率、Nanite、授权条款均未核实；未导入、未验证"
+
+verification:
+  historical:
+    status: "not_checked"
+    date: null
+    evidence: null
+  governance:
+    status: "pending"
+    date: null
+    evidence: null
+
+evidence:
+  ue_import_log: ""
+  editor_screenshot: ""
+  pie_screenshot_or_video: ""
+  performance_report: ""
+  validation_notes: "清单证据：evidence/candidate-archinteriors-vol1-scene4/v0/inventory.md。压缩包未解压，源文件未复制到 source/。包内 AIUE_V01_004.umap（约 398MB 压缩前）为主地图，Overview_map_04.umap 为概览图。文件名层面的 UE 版本、纹理分辨率、Nanite/Lumen 线索均未核实。与召陵县汉末写实风格的契合度：未评估（现代室内/森林风格需人工判断）。包内 FirstPerson_* 模板内容与场景本体的关系未核实。"
+
+lineage:
+  parent_version: null
+  replacement_for: null
+  rollback_target: null
+  supersedes: []
+
+storage:
+  source_path: "F:\\download\\Archinteriors Vol 1 Scene 4.zip（只读，未复制）"
+  staging_path: ""
+  approved_path: null
+  deprecated_path: null
+  evidence_path: "evidence/candidate-archinteriors-vol1-scene4/v0/"
+  manifest_path: "manifests/candidate-archinteriors-vol1-scene4/v0.yaml"

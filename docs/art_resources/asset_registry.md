@@ -86,3 +86,18 @@
 | 资源 | 版本 | 来源与许可 | 用途 | 状态与证据 |
 |---|---|---|---|---|
 | `zhaoling-city`：带数量的平面底图、AI平面表现图 | `v002-20261030-population` | 自绘计数布局；《后汉书》郡户口与CHGIS形制线索；Gemini Pro edit单张；外部许可限制详见manifest | 城内10,400居民、2,000户及400驻防的设计情景；4,286屋顶体量（内城公共屋顶68座）；非考古复原 | 候选；县署已缩为120×140米、约25.2亩，内城补入五类公共院落；数量/避让检查通过；AI表现图为缩减前草图，不能逐栋计数；未改正式PRD或导入UE；`manifests/zhaoling-city/v002-20261030-population.yaml`；旧版保留 |
+
+## UE 动作与 locomotion 候选资源（2026-11-10）
+
+来源均为 `F:\download` 本地下载目录，其中含第三方整理站的 `.url`；各包授权一律记为 `unknown`，不得视为已获授权，进入正式 Demo 前必须先核实。仅 `candidate-ue-locomotion-mm` 的 8 个小文件复制到了 `source/`，其余 manifest 的 `source.files` 指向 F 盘原路径。清单与核验记录见各 `evidence/<asset_id>/<version>/inventory.md`。全部为候选，未导入 UE，未做编辑器或 PIE 验证。`F:\download\YQ15095` 为空目录，未登记。
+
+| 资源 | 版本 | 来源与许可 | 用途 | 状态与证据 |
+|---|---|---|---|---|
+| `candidate-ue-locomotion-mm`：Locomotion，8 个移动动画（Idle、Walk、Run、Jump、Land、Fall_Loop、Walk_InPlace、BS_MM_WalkRun） | `v0` | `F:\download\Locomotion`；许可未核实 | UE 资源线骨架与动画注册验证 | 候选；骨架为 `metahuman_base_skel`，**不在本批内**，依赖未满足；UE5 文件头；`manifests/candidate-ue-locomotion-mm/v0.yaml` |
+| `candidate-sword-animset-pro`：单手剑动画包 | `v0` | `F:\download\One Handed Sword Animset Pro`，.7z 352MB；许可未核实 | 近战攻击、格挡、闪避、受击、死亡动作 | 候选；157 个 .uasset，In-Place 29、Root-Motion 81、Montage 13；自带 UE4 Mannequin 骨架；UE4 时代格式，5.8.4 兼容性未核实；`manifests/candidate-sword-animset-pro/v0.yaml` |
+| `candidate-archer-animations-pack`：弓箭手动画包 | `v0` | `F:\download\Archer Animations Pack`，.7z 330MB；许可未核实 | 远程攻击与全套移动动作；UE5 Manny 骨架验证 | 候选；500 个序列分九类；自带 UE5 Manny 骨架、UE4 骨架、`RTG_UE4Manny_UE5Manny` 重定向器、IK Rig、Control Rig；UE5 格式；`manifests/candidate-archer-animations-pack/v0.yaml` |
+| `candidate-ue-3583-animations`：UE4/UE5 3583 动画合集 | `v0` | `F:\download\UE4UE5 3583…`，.rar 1.2GB；许可未核实 | 动作素材库 | 候选；3601 个 .uasset，约 94% 未按名称归类；UE4 Mannequin 骨架；含他包重导出，来源需另查；中文目录表未读取；`manifests/candidate-ue-3583-animations/v0.yaml` |
+| `candidate-smart-locomotion`：Smart Locomotion | `v0` | `F:\download\Smart Locomotion`，2 个 .7z 各 337MB；许可未核实 | 移动系统参考或候选接入 | 候选；UE 项目，无 C++ 源码；只标到 UE 5.5；说明书称含 Motion Matching，文件名未见 PSD_/PSS_；`manifests/candidate-smart-locomotion/v0.yaml` |
+| `candidate-agls`：Adventure Game Locomotion System v2（UE 5.8 构建） | `v2.0-ue5.8` | `F:\download\AGLS\5.8 AGLS v2.rar`，2.5GB；授权摘要为仅允许分发打包成品、禁止分发原始资产与代码、需署名，来源仍未核实 | 移动系统参考或候选接入（引擎版本与 5.8.4 一致） | 候选；完整 UE 5.8 项目，含 329 个 C++ 文件与多个插件；5.4–5.7 历史构建见 inventory；`manifests/candidate-agls/v2.0-ue5.8.yaml` |
+| `candidate-archinteriors-vol1-scene4`：Archinteriors Vol 1 Scene 4 | `v0` | `F:\download\Archinteriors Vol 1 Scene 4.zip`，876MB；许可未核实 | 场景候选，用途待定 | 候选；UE Content 室内场景；与汉末风格契合度未评估；`manifests/candidate-archinteriors-vol1-scene4/v0.yaml` |
+| `candidate-forest-environment-set`：Forest - Environment Set | `v0` | `F:\download\Forest - Environment Set.zip`，3.0GB；许可未核实 | 场景候选，用途待定 | 候选；UE Content 森林套件；与汉末风格契合度未评估；`manifests/candidate-forest-environment-set/v0.yaml` |

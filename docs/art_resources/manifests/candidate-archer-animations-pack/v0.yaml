@@ -1,0 +1,70 @@
+schema_version: "1.0"
+asset:
+  asset_id: "candidate-archer-animations-pack"
+  version: "v0"
+  asset_type: "animation"
+  tier: "other"
+  batch: "unknown"
+  zone_id: null
+  building_id: null
+  character_identity_id: null
+  description: "弓箭手动画包 Archer Animations Pack（第三方整理站来源，内容未核实；7z 无可用解压/列表工具，内容未能清点）"
+
+source:
+  source_kind: "external"
+  source_url: "unknown"
+  local_source_path: 'F:\download\Archer Animations Pack\Archer.7z'
+  license: "未核实"
+  authorization_status: "unknown"
+  download_date: "2026-11-10"
+  files:
+    - path: 'F:\download\Archer Animations Pack\Archer.7z'
+      size_bytes: 330217250
+      sha256: "11e837faf69703a191eec31e3d5ce837582bcea15a31b1e4fe28eaa6acc501ff"
+
+exports:
+  files: []
+  ue_paths: []
+
+dependencies:
+  items: []
+  graph_status: "incomplete"
+
+technical: {}
+
+status:
+  lifecycle: "候选"
+  owner: ""
+  approver: ""
+  updated_at: "2026-11-10"
+  reason: "资源登记：压缩包大小与 SHA-256 已核实；内容无法列出（无 7z 工具），骨架、动画分类、引擎版本均未核实；来源为第三方整理站，授权未核实，不得作为已授权资源使用"
+
+verification:
+  historical:
+    status: "not_checked"
+    date: null
+    evidence: null
+  governance:
+    status: "pending"
+    date: null
+    evidence: null
+
+evidence:
+  ue_import_log: null
+  editor_screenshot: null
+  pie_screenshot_or_video: null
+  performance_report: ""
+  validation_notes: "已核实：压缩包字节数 330217250，SHA-256 见 source.files；tar.exe（bsdtar/libarchive）可读该 7z，列出 807 条目，文件 637（.uasset 636、.umap 1），无 txt/md/pdf；Animation/Sequence 下 500 个动画资源，分 01_Idle 至 09_Turn 九类；Demo/Characters 含 SK_Mannequin、Bow_Skeleton 等文件名。未核实：动画绑定骨架路径、In-Place/Root-Motion 数量、bEnableRootMotion 属性值、引擎版本（字符串提取未执行）、许可证与来源URL。已解压到 D:/Temp/ue-inventory/archer/（约 575 MB），source/ 与 staging/ 未写入。证据见 evidence/candidate-archer-animations-pack/v0/inventory.md。 【主会话核验 2026-11-10】骨架：抽查 AS_Idle/Combo_Attack_01_01/Run_F_0_Loop/Jump_Loop_0/Hit_B 共 5 个序列，均引用 /Game/Archer/Demo/Characters/Mannequins/Meshes/SK_Mannequin（UE5 Manny；骨名 root、pelvis、spine_01–05、ik_foot_*、ik_hand_*、*_twist_*、*_metacarpal_*、Weapon_Bow_R、Bow_String）。文件头 LegacyFileVersion=-8、FileVersionUE4=522、FileVersionUE5=1004，含 ++UE5+Release-5.0 标记，为 UE5 保存，小版本未核实。包内另含 UE4 Mannequin 骨架、IK_Mannequin、IK_UE4_Mannequin、RTG_UE4Manny_UE5Manny 重定向器、CR_Mannequin_* Control Rig、ABP_Manny/Quinn_PostProcess、Bow_Skeleton（弓骨架）。目录没有 In-Place/Root-Motion 区分，根运动未核实。 【2026-11-10 用户决定】D:/Temp/ue-inventory/ 下的解压内容是可丢弃的暂存，不入文档仓库；原始压缩包仍在 F 盘，其 SHA-256 已记入 source.files，可随时重建。保留到 UE 验证完成后再清理；UE 验证所需资源应放入 UE 项目暂存目录，不放文档仓库。"
+lineage:
+  parent_version: null
+  replacement_for: null
+  rollback_target: null
+  supersedes: []
+
+storage:
+  source_path: "source/candidate-archer-animations-pack/v0/"
+  staging_path: "staging/candidate-archer-animations-pack/v0/"
+  approved_path: null
+  deprecated_path: null
+  evidence_path: "evidence/candidate-archer-animations-pack/v0/"
+  manifest_path: "manifests/candidate-archer-animations-pack/v0.yaml"

@@ -1,0 +1,62 @@
+schema_version: "1.0"
+asset:
+  asset_id: "candidate-agls"
+  version: "v2.0-ue5.8"
+  asset_type: "logic"
+  tier: "other"
+  batch: null
+  zone_id: null
+  building_id: null
+  character_identity_id: null
+  description: "Adventure Game Locomotion System（AGLS）v2 的 UE 5.8 构建（5.8 AGLS v2.rar，EngineAssociation 5.8）。系统/蓝图+动画+插件组合，含 Motion Matching（PSD_/PSS_ 命名）、角色移动、攀爬、游泳、战斗与僵尸 AI 等模块；同一产品另有 UE 5.4–5.7 的历史构建，全部登记于 evidence/candidate-agls/v2.0-ue5.8/inventory.md。未核实项见 validation_notes。"
+source:
+  source_kind: "external"
+  source_url: ""
+  local_source_path: 'F:\download\AGLS\5.8 AGLS v2.rar'
+  license: "未核实"
+  authorization_status: "unknown"
+  download_date: "2026-11-10"
+  files:
+    - path: "F:/download/AGLS/5.8 AGLS v2.rar（未复制到 source/，见 validation_notes）"
+      size_bytes: 2527217809
+      sha256: "892423e0afb61b696b39285c9e7b65b87a6fb43b8fa003efc55149bdbbbafb62"
+exports:
+  files: []
+  ue_paths: []
+dependencies:
+  items: []
+  graph_status: "incomplete"
+technical: {}
+status:
+  lifecycle: "候选"
+  owner: ""
+  approver: ""
+  updated_at: "2026-11-10"
+  reason: "外部候选系统，仅完成压缩包清单登记；未解压大包、未导入 UE、未核实授权。"
+verification:
+  historical:
+    status: "not_checked"
+    date: null
+    evidence: null
+  governance:
+    status: "pending"
+    date: null
+    evidence: null
+evidence:
+  ue_import_log: null
+  editor_screenshot: null
+  pie_screenshot_or_video: null
+  performance_report: ""
+  validation_notes: "清单见 evidence/candidate-agls/v2.0-ue5.8/inventory.md。(1) authorization_status 为 unknown：来源包内含第三方整理站 url（云桥网，yunqiaowang.cn），不能视为已获授权。(2) 授权文件为 AGLS v1.0+/IWALS v3.0+ 许可（说明以 AGLS v1.3 为例，称适用于之后版本，需作者确认）：仅允许打包成品分发，禁止分发原始资产、代码或未编译工程，商业使用需打包，需署名，违约即终止；本 manifest 不构成授权。(3) 5.8 包为完整 UE 项目（AGLS.uproject，EngineAssociation 5.8，小版本号未核实），含 Plugins（ClimbingNavigation、CombatCore、GraphDebbuger、HelpfulFunctions、IWALS_AbilitySystem、JakubAnimNodes、JakubCableComponent 及若干 Epic/第三方插件，来源未核实）与 329 个 C++ 源文件；未见项目级 Binaries 目录（插件内有少量 .dll，需本地重新编译验证）。(4) Mannequin：包内存在 UE5_Mannequins（约 71+）与 UE4_Mannequin（约 20+）目录，是否依赖 UE 自带骨架未核实；dependencies.items 留空、graph_status=incomplete。(5) 文件名 MM_ 前缀资产多为 Finisher/Montage，不是 Motion Matching；PSD_ 283 个、PSS_ 6 个为 Pose Search 证据。(6) 5.7 与 5.8 不是同一构建：5.7 包为 5.8 项目的迁移版（36 个资源替换），不是无损移植件。(7) 尚未做 UE 导入、Editor、PIE 或打包验证。(8) 按 README 规则版本目录名与 manifest version 一致，故证据目录用 v2.0-ue5.8，而非清单任务书中的 v0。 【2026-11-10 用户决定】用户口头确认持有正规购买记录，不作为前置条件；凭证与许可条款原文尚未提供，authorization_status 仍保持 unknown，待补凭证后再改。用户同时决定：不限于只用 AGLS，Smart Locomotion 也将被评估是否可参考并合并成新的移动系统。"
+lineage:
+  parent_version: null
+  replacement_for: null
+  rollback_target: null
+  supersedes: []
+storage:
+  source_path: "source/candidate-agls/v2.0-ue5.8/"
+  staging_path: null
+  approved_path: null
+  deprecated_path: null
+  evidence_path: "evidence/candidate-agls/v2.0-ue5.8/"
+  manifest_path: "manifests/candidate-agls/v2.0-ue5.8.yaml"

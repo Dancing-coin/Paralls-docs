@@ -1,0 +1,70 @@
+schema_version: "1.0"
+asset:
+  asset_id: "candidate-sword-animset-pro"
+  version: "v0"
+  asset_type: "animation"
+  tier: "other"
+  batch: "unknown"
+  zone_id: null
+  building_id: null
+  character_identity_id: null
+  description: "单手剑动画包 One Handed Sword Animset Pro（第三方整理站来源，内容未核实；7z 无可用解压/列表工具，内容未能清点）"
+
+source:
+  source_kind: "external"
+  source_url: "unknown"
+  local_source_path: 'F:\download\One Handed Sword Animset Pro\SwordAnimsetPro.7z'
+  license: "未核实"
+  authorization_status: "unknown"
+  download_date: "2026-11-10"
+  files:
+    - path: 'F:\download\One Handed Sword Animset Pro\SwordAnimsetPro.7z'
+      size_bytes: 351817611
+      sha256: "e302c7839252101d1b3192458cf46b48aeff2e22c775f38eabe5ef578e5dbd37"
+
+exports:
+  files: []
+  ue_paths: []
+
+dependencies:
+  items: []
+  graph_status: "incomplete"
+
+technical: {}
+
+status:
+  lifecycle: "候选"
+  owner: ""
+  approver: ""
+  updated_at: "2026-11-10"
+  reason: "资源登记：压缩包大小与 SHA-256 已核实；内容无法列出（无 7z 工具），骨架、动画分类、引擎版本均未核实；来源为第三方整理站，授权未核实，不得作为已授权资源使用"
+
+verification:
+  historical:
+    status: "not_checked"
+    date: null
+    evidence: null
+  governance:
+    status: "pending"
+    date: null
+    evidence: null
+
+evidence:
+  ue_import_log: null
+  editor_screenshot: null
+  pie_screenshot_or_video: null
+  performance_report: ""
+  validation_notes: "已核实：压缩包字节数 351817611，SHA-256 见 source.files；tar.exe（bsdtar/libarchive）可读该 7z，列出 182 条目，文件 165（.uasset 157、.png 6、.mp4 1、.umap 1），无 txt/md/pdf；In-Place 29 个、Root-Motion 81 个（目录名）；Demo/Character/Mesh 含 SK_Mannequin_Skeleton 等文件名。未核实：动画绑定骨架路径、bEnableRootMotion 属性值、引擎版本（字符串提取未执行）、许可证与来源URL。已解压到 D:/Temp/ue-inventory/sword/（约 346 MB），source/ 与 staging/ 未写入。证据见 evidence/candidate-sword-animset-pro/v0/inventory.md。 【主会话核验 2026-11-10】骨架：抽查 Root-Motion/Attack_Combo_01_01_Anim、In-Place/Idle_Anim、Demo/AnimMontage/Attack_Combo_01_Anim，均引用包内 /Game/SwordAnimsetPro/Demo/Character/Mesh/SK_Mannequin_Skeleton（UE4 Mannequin 骨架，骨架资产在本包内）；另含 Weapon_Sword_Skeleton。文件头 LegacyFileVersion=-7、FileVersionUE4=513、无 UE5 版本字段，为 UE4 时代保存；对 UE5.8.4 的兼容性未核实。bEnableRootMotion 字符串在 In-Place 与 Root-Motion 文件中都出现，不能据此判断根运动；属性值仍未核实，仅有目录名线索。Demo/AnimMontage 13 个 Montage；无 ABP_/BP_。 【2026-11-10 用户决定】D:/Temp/ue-inventory/ 下的解压内容是可丢弃的暂存，不入文档仓库；原始压缩包仍在 F 盘，其 SHA-256 已记入 source.files，可随时重建。保留到 UE 验证完成后再清理；UE 验证所需资源应放入 UE 项目暂存目录，不放文档仓库。 【2026-11-12 用户决定】处置：离线批量重定向到 UE5 Manny（借用弓箭手包的 RTG_UE4Manny_UE5Manny，剑包自身无 IK/RTG）。质量与 UE 5.8.4 加载表现均未验证。"
+lineage:
+  parent_version: null
+  replacement_for: null
+  rollback_target: null
+  supersedes: []
+
+storage:
+  source_path: "source/candidate-sword-animset-pro/v0/"
+  staging_path: "staging/candidate-sword-animset-pro/v0/"
+  approved_path: null
+  deprecated_path: null
+  evidence_path: "evidence/candidate-sword-animset-pro/v0/"
+  manifest_path: "manifests/candidate-sword-animset-pro/v0.yaml"
