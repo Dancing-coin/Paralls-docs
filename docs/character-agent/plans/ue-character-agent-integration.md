@@ -262,3 +262,57 @@
 | 生命周期 wire、时效与 actor 绑定 | 线 1 合同 owner 与线 2 联调，按 U2-00 样例冻结版本。共享协议扩展按总计划和动作底座采用的先行路线安排 | 影响 U2-09 在线验收 |
 | 感知、并发、语音及动作性能预算 | 线 2 负责现场开销，线 1 负责认知排队与模型耗时，共同记录端到端分布 | 影响阶段 C 容量与 SLO |
 | 热/嗅/味觉来源、共享对象的领域命令、脸部和音色资源 | 各领域 owner、线 1 合同和线 2 资源 owner，按 U2-03、U2-08、U2-10 逐项确认 | 对应能力逐项开放和验收 |
+
+## 7. 线 1 阶段一、二的 UE 推进安排（2026-12-01）
+
+本节用于排线 2 的短期工作和联合验收。阶段出口和 Task 9 → 10 → 11 的依赖以[线 1 主计划](fast-thinking-chain-implementation.md#阶段一三档出口)为准。线 1 管共享协议、后端 admission、owner 与可复现样例。线 2 管 Guoshang 的 Pawn、动画、感知、执行、播放和运行证据。线 3 复用同一语义及样例，独立交付 Godot adapter 与运行证据。
+
+### 当前生产基线
+
+产品核查点为 `b9fc0cdb`。U2-00 开工和联调时各自记录实际的两仓提交与 UE 版本。
+
+| 接缝 | 已存在 | 联调前缺口 |
+|---|---|---|
+| Task 6 能力和复合动作 | 冻结 L3 candidate 及 digest/revision 绑定到 L4，已有复合计划及派发前校验路径 | 宿主读取器默认未注册，现有注入来自测试。需用认证的宿主实时投影覆盖实际 L3 候选供给、L4 派发及步骤启动复核。缺快照时维持拒绝。 |
+| 逐观察者感知 | `raw_fact_event` WebSocket 路由及 `RawFactEvent` 已有 capture/sample、时钟、observability 和 TTL | typed observer evidence 尚未进入模型与正式准入，因而 UE 本地采样与后端角色私有 percept 需分别举证。 |
+| 通用执行反馈 | `CharacterExecutionFeedback` 与 `L4Adapter.accept_execution_feedback` 已存在 | 缺通用 WebSocket ingress 及其生产身份、逐步骤关联、重放和持久对账证据。 |
+| Task 7 播放 | 已有现行 speech lease、`tts_audio.v1` 接缝及 `character_agent_speech_playback_receipt`，回执会话同时授权 speaker 与 receiver | Guoshang 的真实音频播放、播放节点授权及逐听者感知接线仍待验。合成 ready、播放阶段、接收者听见及内容可用分别举证。 |
+
+### 第一批执行顺序
+
+| 顺序 | U2 项 | 现在可交付 | 后续生产依赖 |
+|---|---|---|---|
+| 1 | U2-00 → U2-01 | 锁基线。选隔离测试图、两个 NPC 和一个玩家、首个身体 profile、具备遮挡的路线、至少一项合格动作和两份声音样例。登记 Pawn/Controller、运动/音频入口及资源来源。实现 actor/runtime/Pawn 绑定、spawn/EndPlay、控制代次与接管；自动化覆盖 A 重生后拒绝旧绑定且 B 继续。 | 场景授权、激活和恢复 transport 由 U2-02 联调。 |
+| 2 | U2-04、U2-03 本地部分 | U2-04 从现有 CharacterMovement、BattleRiderCharacter 与既有合格资源做单身体小样，记录装备或绑定移除后能力失效。U2-03 并行完成 Sight 获得、丢失、遮挡前最后位置、复见和相机独立验证，在隔离图补最小听触采样。 | 私有上行消费等待 observer admission。UE 资源资格由线 2 实测。 |
+| 3 | U2-05 单步 → U2-06 最小反应；U2-07 音频夹具 | 用版本化 fixture 验一个单步、真实启动/结束/中断、claims 竞争及缺资源拒绝；单步入口具备后，接碰撞或受击、玩家接管和唯一仲裁。U2-07 同时以两份短音频验空间声源、动作并行、同一 lease 重放、真实停止及迟到音频拒绝。 | 单步在线需 U2-02、可信投影与反馈 ingress。复合执行等单步回执可对账后再接。音频线上需真实 TTS、lease、播放节点授权和接收者 evidence。 |
+| 4 | U2-02 基础与 U2-09 测试准备 | 按已知会话消息写 fixture transport；在隔离图保存固定输入和断连、延迟、乱序脚本。 | U2-02 生产认证、时钟、epoch 与恢复先联通。随后上行 observer、单步投影及回执、复合取消/回退、真实语音，最后跑 U2-09 在线双 NPC。 |
+
+首批 Guoshang 证据采用 UE 5.8.4、项目编译、自动化与隔离图 PIE。U2-04 同时维护资源资格清单，含实际资产路径、授权、身体 profile、slot、root motion/marker、接触及中断结果。资源不足时将相应能力记为 unavailable。UE 计划阶段 A 仍按原本 U2-01 至 U2-06 和最小音频范围收口，首批冒烟证据可逐项入账。
+
+### 线 1 须发布的接口与样例
+
+各接缝发布同一套版本化 schema、由实际序列化器生成的 JSON fixtures、消息方向及认证范围、允许状态/拒绝结果和期望副作用。线 2、线 3 用同一组样例做解码与判定对照。下表的待定字段由线 1 发布后启用，UE 可先通过本地 adapter 映射已有字段。
+
+| 合同和 owner 入口 | 线 1 发布内容 | 最小联合负测 |
+|---|---|---|
+| 身份、时钟、撤销、恢复。现有 `websocket_session_bind`、`embodied_controller_bind`、`embodied_spatial_resume_request` | 冻结凭证可用的 scene/actor、runtime/binding revision、连接 epoch、控制/取消代次、领域 owner epoch 的区别，以及当前激活、续租、撤销及先对账后开放的协议。定义源 clock/tick、校准与后端 deadline/剩余窗口的映射。 | 错角色、旧绑定、旧 epoch、断连后收到旧取消、重连后旧提交回放。 |
+| Observer：`backend/app/models/raw_fact.py`、`backend/app/main.py` 的 raw-fact ingress → 原 fact/percept owner | 冻结观察 schema version、event/phenomenon ID、observer actor/runtime/binding、连接 epoch、observer sequence、sensor channel/result、capture/sample refs、源时钟和有效期。入口检查场景、来源白名单、顺序及 deadline，正式准入后才生成该 observer 的私有 percept。保持现有非 observer raw fact 路径兼容。 | A 可见、B 遮挡、C 超距；同一现象独立采样；clear 后迟到 visible、重复、过期、错获权 viewer。 |
+| Capability 与 L4：`action_capability.py`、`runtime_loop.py` 原 capability reader、candidate owner 与 `character_agent_execution` | 冻结可信 UE producer 的投影发布及认证，原子读取 actor/runtime、capability revision、可用语义 ID、资源/参数/目标/claims 及同域 tick/expiry/cancel generation。说明从原 L3 候选冻结到 L4 contract 的 ID/digest/revision pins 和本地逐步复核条件。复合合同携带计划/步骤身份、已登记算子、依赖、claims 和声明的 fallback。 | 无资源、替换装备或目标、陈旧 revision、跨角色投影、两步 claims 竞争、取消点前后、fallback 依赖未满足。 |
+| 执行反馈：`character_execution.py` → `L4Adapter.accept_execution_feedback` 及原 receipt/store owner | 发布版本化通用 WebSocket 消息名及 response，冻结 feedback ID、contract/plan/step ID、turn、actor/runtime/binding、clock/tick、控制/取消代次、允许生命周期、local feedback、authority receipt/status 及错误码。领域成功保留原 authority 引用，动画完结使用独立标记。明确 late terminal 的对账条件。 | 原 ID 同 payload 重放、原 ID 变体冲突、错 step、终态后迟到 lifecycle、commit-before-response 后重连和恢复。 |
+| 台词与感知：speech lease、`tts_audio.v1`、`character_agent_speech_playback_receipt` | 冻结 speech/audio/lease 的关联、期限、撤销、播放节点权属和 speaker/receiver 授权。使用现有 `playback_started`、`playback_completed`、`playback_interrupted` 三种 stage；明确启动前失败的映射、每位 listener 的可达证据和内容准入。线 1 提供符合 Task 7 的有依据/具体/对接收者有用的 `share_info` 用例，以及无实质信息改意图或沉默用例。 | 同一 lease 重传、过期/撤销后音频到达、设备失败、墙后与离开听者、两角色动作与语音并发。 |
+| 玩家切片：`character_agent_suggestion_decision`、私有触觉投影及 `micro_expression_plan` | 沿用建议四终态、角色与候选 pins、服务端 deadline 和原 L3/L4 接受复核。接受保留 suggestion 来源，身体控制走独立控制权入口。触觉只发布获权 viewer 的强度档和可知性。线 1 冻结表现包、偏好作用域和回执承载，UE 从实际资源及 consumer 报 lifecycle。 | 建议重复/过期/superseded 零新增动作，同听触事件的私有 viewer 隔离，表现偏好关闭、缺资源、中断及实际完成。 |
+
+同一稳定 ID 重放保留首次 admission 和 deadline。首次接受与稳定回执由原 owner 持久记录；身份错配、时效不足及变体重放按已登记拒绝语义处理。控制权切换或撤销后旧代次不得开启新步骤、fallback 或播放。已开始动作按资源登记的安全中断点收束，fallback 单独复核当前依赖、claims、revision 与时效。有效旧承诺的终态对账保留已经获原领域 owner 承认的效果。时效窗口及性能阈值引用现行已发布策略，未冻结值保留待定。
+
+### 联合验收与阶段出口
+
+| 阶段 | 线 2 交付 | 线 1 与联合证据 | 对线 1 阶段出口 |
+|---|---|---|---|
+| UE A，本地与夹具 | U2-00 至 U2-06 本地范围及 U2-07 最小音频。记录 E1–E8 对应的实际本地子用例，标注 production-only 部分。 | 线 1 签收跨引擎 fixtures、后端拒绝与 owner 写入行为。线 2 签收本地编译、自动化、PIE 和资源清单。 | 1a/1b 继续按自身门验收。Task 6/7 可引用本地证据，1c 的 UE 在线门继续开放。 |
+| UE B，生产双角色 | U2-02/03/05/06/07 生产接线后执行 U2-09，跑 E1–E8、E10。记录错绑、过期、重复、取消、玩家接管、断开和恢复的真实结果。 | 同一个 run/trace 串联现象、observer sample、私有 percept、decision、L3/L4 pins、UE step/占用、local lifecycle、authority receipt、speech lease/实播、逐听者感知。线 2 签运行、资源和录音，线 1 签服务端状态及回执，用同一批事件对账。 | 支撑 Task 6 动作与感知、Task 7 UE 音频，以及 Task 8 UE 运行证据。Task 8 另记录真实 CPU/checkpoint、输入输出分布、模型与环境；引擎结果与后端基线分别报告。完整 1c 还需主计划其余适用门。 |
+| 阶段二 Task 9 → 10 → 11 | Task 9 复用 A/B 样例。Task 10 用 U2-02/05/06/07 实测执行窗口、取消点、播报撤销、在途动作与断线/重连对账。Task 11 用 U2-09 测试图重放固定轨迹。 | Task 9 后端 operation/typed-result 循环可在原阶段入口后独立推进。Task 10 联签执行提交后恢复、无重复发言/动作/领域效果。Task 11 对照旧同步、阶段一并行与阶段二循环的同一固定输入；线 2 提供 UE 时序及资源、线 3 提供 Godot 结果、线 1 提供 CPU/provider 分布及质量和回归证据。 | Task 10 后端恢复先验，UE 在途恢复单列待验。Task 11 总体验收须合并各适用门的真实证据。 |
+| UE C / D | U2-08 的表现子集可提前备样，E9 完整验收保留玩家 ASR/PTT、偏好和真实表现。U2-10/11 分批交 E11/E12，U2-12 按 B4 独立交 E13。 | Task 6/7 玩家切片所需的表现、触觉或建议证据按实际启用范围补齐。容量由 UE 与后端分开测量。Presence 迁移独立签收。 | 首轮 Task 8 双 NPC 证据不依赖完整 C/D 阶段；已启用玩法的适用验收仍需在相应出口交付。 |
+
+U2-09 为 Task 8 保存普通回合、连续输入、玩家接管、取消/过期、重连及并发的固定输入。加跑一条 Deep pending 时已有有效承诺或本地反应继续的用例，标出 Deep 完成状态、L3/L4 准入结果和 UE 是否收到执行合同。受控 Deep 结果可重放验证合同，真实 provider 的成功与质量由线 1 独立验收。
+
+每份运行记录注明场景和硬件、Guoshang/后端 commit、UE 版本、模型及配置、资产和复现入口。分别登记 serializer fixture、本地 UE、Guoshang 在线和其他原型的证据等级；没有对应运行记录的门维持待验。
