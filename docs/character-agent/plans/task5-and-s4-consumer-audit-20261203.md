@@ -18,7 +18,9 @@
 
 该目录的只读 SQLite 审计重核 `attempt-03`、`attempt-04` 和 `attempt-05`。attempt-03 的终态为 stale，持久 terminal receipt 一致，未发现 Deep proposal receipt 和该作业领域事件。attempt-04、attempt-05 的终态均为 completed，terminal receipt、Deep proposal receipt 和 owner-result 中的事件行均与 SQLite 记录完全一致。两条成功样本中 ordinary provider 报告 `deepseek-flash`，Deep provider 报告 `deepseek-v4-pro`；provider 没有提供 actual reasoning effort。
 
-attempt-02 在 provider 调用前因夹具缺失 `roster.json` 结束。该证据目录未包含 attempt-01 原始文件，先前对其 Python fixture 导入错误的分类没有在本轮重验。两种失败样本记录继续保留，成功样本没有覆盖失败记录。
+attempt-02 在 provider 调用前因夹具缺失 `roster.json` 结束。该证据目录未包含 attempt-01 原始文件，先前对其 Python fixture 导入错误的分类没有在本轮重验。attempt-02 与 stale 终态均继续保留，成功样本没有覆盖它们。
+
+本轮两次 pytest 启动错误均未进入产品测试。首次错误收集日志仍在 F 盘目录。第二次启动错误的原始 `task5-regression.log` 被后续成功运行覆盖，依据终端输出重建的记录单独命名为 `task5-invocation-error-reconstructed.log`，不作为原始日志。
 
 独立或盲评的跨场景质量、代表性多角色公平负载、预算与 TTL 稳定性、正式 attention/resource 政策及 provider actual reasoning effort 没有获批的通过值或完整验收证据，全部维持 `unknown`。attempt 中的 TTL、容量和输出上限仅是试验配置。
 
