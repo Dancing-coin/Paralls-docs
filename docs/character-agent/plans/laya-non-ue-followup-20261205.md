@@ -67,3 +67,23 @@ attempt-06 terminal=`completed`。DeepSeek ordinary `deepseek-flash` 一次、de
 ## 线 2 生产接口交接包
 
 为便于按冻结内容消费，另生成 `F:/LayaCompletionEvidence/line2-interface-v1-handoff-20261205/manifest.json`。manifest SHA-256 为 `821E1D25F33761DD0AAAA0F7B97163C77CBC50A93FA0E57BCFE4396F3D939B30`，列出 contract、四份生产 fixtures 和 admission 测试的 SHA-256。contract 与 fixtures 的源提交为 `b5af62ae11e02c20a6ce18c1683ffc09f9bb7dd0`。当前没有可用的 Codex 线程发送工具，manifest 标记未外发，已向用户提供可转发提示词。线上联调仍待用户解除 UE 暂停范围后安排。
+
+## 2026-12-05 当前 HEAD 续行复核（8528aab3）
+
+产品仓库复核 HEAD 为 `8528aab35ea3762169700c17a7516f7a1967191c`，分支仍为 `character-line/laya-completion`。从 Task 5 owner probe 代码基线 `9594c6aa` 到当前 HEAD 只有阶段报告文档变更，运行时代码未变。继承的产品仓库 `backend/uv.lock`、资源 `.png.import`、`.gd.uid` 与本仓库已有的未归属计划差异及其他文件保持原样。
+
+### abort_conditions 合同状态
+
+现行角色/11、规格 07 与计划 02 Task 5 要求在有效承诺窗口内消费已登记的 `abort_conditions`，读取已提交 fear/stress，并向原 owner 提出 cancel/revise。它们没有批准条件表达语法、状态引用/版本绑定、条件至动作映射或终态 owner receipt 接口。当前 `CharacterExecutionContract` 也没有 `abort_conditions` 字段或 evaluator。开放合同决策继续保留，本轮不补规则、阈值、测试或生产实现。
+
+### Task 5 样本和证据复核
+
+新鲜核对包位于 `F:/LayaCompletionEvidence/laya-non-ue-followup-8528aab3-20261205/`。attempt-03 stale 样本和 attempt-04/05 completed 样本的 terminal receipt、proposal receipt、owner events 与 SQLite 逐项核对一致，重开结果与原 owner result 一致。attempt-03/04/05 的代码基线为旧 HEAD `4649cb3e`。attempt-06 的代码基线 `9594c6aa` 与当前运行时代码一致，completed terminal/proposal receipt、三条 owner event 及 SQLite reopen exact 均再次通过只读核验。attempt-02 在 provider 调用前因缺少 `roster.json` 失败；attempt-01 原始目录缺失，不能独立复核旧失败分类。原始 attempt 文件均保留，未通过重跑覆盖。
+
+Task 5 独立/盲评质量、公平性、稳定性、生产资源预算、TTL 与 provider actual effort 均缺少批准判定值或充分证据，继续为 `unknown`，Task 5 仍为 `in progress`。本轮没有新增 provider 请求。
+
+### 当前代码定向回归
+
+保存的 458 个 focused node-id 在当前 HEAD 重新收集后完全匹配，16 个测试文件结果为 `458 passed, 0 skipped, 11 warnings`，退出码为 0。完整 node-id、收集日志、执行日志与 JUnit 在上述 F 盘证据目录。原全量 evidence `F:/LayaCompletionEvidence/backend-full-810774e2-20261205/` 的 10,961 node-id、JUnit 计数与 SHA-256 清单只读核验通过，既有 `10,956 passed, 3 skipped, 2 xfailed, 0 failed` 结果仅作为已报告基线，不重复登记。本轮未重跑 backend 全量或 Harness。
+
+本轮没有运行时代码变更，没有 UE 工作，也没有运行旧 Godot/live-combat 检查。产品阶段报告新增对应复核记录；本条仅记录本次续行状态，不覆盖此前继承的 fast-thinking plan 差异。
