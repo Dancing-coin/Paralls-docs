@@ -55,3 +55,11 @@ stale 终态和两次 completed 终态的持久 receipt/SQLite 恢复证据已�
 历史全量的提交为 `b9fc0cdbf782c7b65b91472d41d67e6a50795774`，该对象当前可读取。原始 Task 8 日志、JUnit 与基线 node-id 仍留在新证据目录的 `historical-task8-*` 文件中。当前全量 10,961 个 JUnit case 无失败。
 
 后端全量后再次运行仅适用的 `backend-contract` Harness profile，结果通过，四项均为 `proved`，清理通过。旧 Godot/live-combat profile 未运行。Task 5 的质量、稳定性、公平性、资源预算、TTL 与 provider 实际 effort 继续为 `unknown`。`abort_conditions` 合同仍开放。本次全量没有扩大到 UE 验收，也没有引入第二 writer。
+
+## Task 5 当前代码 DeepSeek owner probe
+
+产品 HEAD `9594c6aa391e20d199f4c48be7446ee8d01f01c3` 上新增独立 `attempt-06`，路径为 `F:/cl-laya-evidence/task5-current-head-9594c6aa-20261205/attempt-06/`。它在 S4/N1 owner 改动后运行。此前 `attempt-03` 至 `attempt-05` 保持原样。
+
+attempt-06 terminal=`completed`。DeepSeek ordinary `deepseek-flash` 一次、deep `deepseek-v4-pro` 两次，transport 均成功。owner probe SQLite reopen exact 为真；独立只读核验也确认 terminal receipt、proposal receipt 和全部 owner event 行与 SQLite 一致。审计及字段 evidence 在相邻的 `attempt-06-sqlite-audit.json`。
+
+配置中的请求 effort 为 `low/high/high`，provider 没有返回可核实的 actual reasoning effort。这个样本证明当前代码的一次 owner execution 与 receipt recovery，不作为模型质量或稳定性验收。模型质量、公平性、稳定性、资源预算、TTL、provider effort 和正式资源门槛均继续为 `unknown`。本轮没有把 API 密钥写入证据。
