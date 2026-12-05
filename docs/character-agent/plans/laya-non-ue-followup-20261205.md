@@ -63,3 +63,7 @@ stale 终态和两次 completed 终态的持久 receipt/SQLite 恢复证据已�
 attempt-06 terminal=`completed`。DeepSeek ordinary `deepseek-flash` 一次、deep `deepseek-v4-pro` 两次，transport 均成功。owner probe SQLite reopen exact 为真；独立只读核验也确认 terminal receipt、proposal receipt 和全部 owner event 行与 SQLite 一致。审计及字段 evidence 在相邻的 `attempt-06-sqlite-audit.json`。
 
 配置中的请求 effort 为 `low/high/high`，provider 没有返回可核实的 actual reasoning effort。这个样本证明当前代码的一次 owner execution 与 receipt recovery，不作为模型质量或稳定性验收。模型质量、公平性、稳定性、资源预算、TTL、provider effort 和正式资源门槛均继续为 `unknown`。本轮没有把 API 密钥写入证据。
+
+## 线 2 生产接口交接包
+
+为便于按冻结内容消费，另生成 `F:/LayaCompletionEvidence/line2-interface-v1-handoff-20261205/manifest.json`。manifest SHA-256 为 `821E1D25F33761DD0AAAA0F7B97163C77CBC50A93FA0E57BCFE4396F3D939B30`，列出 contract、四份生产 fixtures 和 admission 测试的 SHA-256。contract 与 fixtures 的源提交为 `b5af62ae11e02c20a6ce18c1683ffc09f9bb7dd0`。当前没有可用的 Codex 线程发送工具，manifest 标记未外发，已向用户提供可转发提示词。线上联调仍待用户解除 UE 暂停范围后安排。
