@@ -39,3 +39,19 @@ stale 终态和两次 completed 终态的持久 receipt/SQLite 恢复证据已�
 ## 本轮边界
 
 本轮只做非 UE 审计、回归和文档记录，没有生产代码改动、没有新增 writer，也未打开或修改 Guoshang UE 项目。产品阶段报告记录本轮结果。本轮产品与文档两仓库分别只提交各自明确归属的阶段报告和新增计划记录。
+
+## 2026-12-05 后端全量补充
+
+产品仓库在阶段报告提交 `810774e2190978e21dfa199c8b755b0218bc9c8f` 上完成新鲜全量，证据目录为 `F:/LayaCompletionEvidence/backend-full-810774e2-20261205/`。执行前保存了完整 10,961 node-id。结果为 `10,956 passed, 3 skipped, 2 xfailed, 184 warnings`，退出码 0。JUnit 的 skipped=5 包含 2 个 xfailed。node-id、JUnit、全量日志、逐项复跑日志/XML 和哈希清单均在证据目录。
+
+历史 Task 8 失败节点及当前逐项结果如下：
+
+| Node ID | 历史记录 | 当前逐项结果 | 当前分类 |
+| --- | --- | --- | --- |
+| `backend/tests/test_population_cold_ready_gate.py::test_cold_ready` | 失败报告缺少 `resource_bounds` 字段 | 清除 Harness 注入的 `GIT_CONFIG_*` 后通过 | 底层 generation log 显示空 `GIT_CONFIG_VALUE_0` 导致 `git rev-parse` 失败，报告 schema 缺失是环境失败的后果 |
+| `backend/tests/test_population_recovery_measurement.py::test_recovery_owner_probe_measures_original_startup_before_full_oracle` | Git 报 `missing config value GIT_CONFIG_VALUE_0` | 清除 Harness 注入的 `GIT_CONFIG_*` 后通过 | Windows/Harness 子进程环境阻塞 |
+| `backend/tests/test_siming_llm_tls_context.py::test_failed_context_initialization_can_retry[missing]` | 预期 FileNotFoundError 未触发 | 单项通过；TLS 模块在当前 venv 与 Anaconda 环境都为 12 passed；全量通过 | 历史测试依赖不稳定的 httpx 缺失证书行为，提交 `0a0e2692` 后改为确定性异常注入 |
+
+历史全量的提交为 `b9fc0cdbf782c7b65b91472d41d67e6a50795774`，该对象当前可读取。原始 Task 8 日志、JUnit 与基线 node-id 仍留在新证据目录的 `historical-task8-*` 文件中。当前全量 10,961 个 JUnit case 无失败。
+
+后端全量后再次运行仅适用的 `backend-contract` Harness profile，结果通过，四项均为 `proved`，清理通过。旧 Godot/live-combat profile 未运行。Task 5 的质量、稳定性、公平性、资源预算、TTL 与 provider 实际 effort 继续为 `unknown`。`abort_conditions` 合同仍开放。本次全量没有扩大到 UE 验收，也没有引入第二 writer。
