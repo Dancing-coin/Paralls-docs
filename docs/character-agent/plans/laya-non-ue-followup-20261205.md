@@ -1,8 +1,8 @@
 # Laya 非 UE 后端续行记录（2026-12-05）
 
-产品仓库：`D:/cl-laya`  
-分支：`character-line/laya-completion`  
-本轮 HEAD：`c5fcb6dbdfd1fac7d715514629046b340cfe5fe7`  
+产品仓库：`D:/cl-laya`
+分支：`character-line/laya-completion`
+本轮 HEAD：`c5fcb6dbdfd1fac7d715514629046b340cfe5fe7`
 产品阶段报告：`D:/cl-laya/docs/10月分析/回写/laya-stage1-backend-closure-20261203.md`
 
 ## 状态复核
@@ -39,5 +39,3 @@ stale 终态和两次 completed 终态的持久 receipt/SQLite 恢复证据已�
 ## 本轮边界
 
 本轮只做非 UE 审计、回归和文档记录，没有生产代码改动、没有新增 writer，也未打开或修改 Guoshang UE 项目。产品阶段报告记录本轮结果。本轮产品与文档两仓库分别只提交各自明确归属的阶段报告和新增计划记录。
-
-
